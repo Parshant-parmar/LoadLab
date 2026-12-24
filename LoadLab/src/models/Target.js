@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ userId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true}, url:{type:String,required:true}, hostname:{type:String,required:true}, port:{type:String,required:true}, token:{type:String,required:true}, verifiedAt:Date, expiresAt:Date, createdAt:{type:Date,default:Date.now} });
+export default mongoose.model('Target', schema);
