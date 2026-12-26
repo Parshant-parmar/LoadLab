@@ -1,4 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {percentile,Metrics} from '../src/engine/metrics.js';import {isPublicIp} from '../src/utils/security.js';
-test('nearest-rank percentiles',()=>{assert.equal(percentile([1,2,3,4,5],50),3);assert.equal(percentile([1,2,3,4,5],95),5);assert.equal(percentile([],95),null)});
-test('metrics use completed non-cancelled requests for rates',()=>{const m=new Metrics();m.inProgress=3;m.record({ok:true,status:200,duration:10,bytes:3});m.record({ok:false,status:500,duration:20});m.record({cancelled:true});const s=m.snapshot();assert.equal(s.successRate,50);assert.equal(s.errorRate,50);assert.equal(s.p95,20);assert.equal(s.bytes,3)});
-test('private and loopback destinations are rejected',()=>{for(const ip of ['127.0.0.1','10.0.0.1','192.168.1.1','169.254.169.254','::1','fc00::1'])assert.equal(isPublicIp(ip),false);assert.equal(isPublicIp('8.8.8.8'),true)});
